@@ -7366,6 +7366,11 @@
       "name": "Ghoul"
     },
     {
+      "endpoint": "giantrat",
+      "plural_name": "Giant Rats",
+      "name": "Giant Rat"
+    },
+    {
       "endpoint": "giantspider",
       "plural_name": "Giant Spiders",
       "name": "Giant Spider"
@@ -7486,6 +7491,26 @@
       "name": "Gravedigger"
     },
     {
+      "endpoint": "greatergreed",
+      "plural_name": "Greater Greeds",
+      "name": "Greater Greed"
+    },
+    {
+      "endpoint": "greedelemental",
+      "plural_name": "Greed Elementals",
+      "name": "Greed Elemental"
+    },
+    {
+      "endpoint": "greedcarrierrat",
+      "plural_name": "Greedcarrier Rats",
+      "name": "Greedcarrier Rat"
+    },
+    {
+      "endpoint": "greedweaver",
+      "plural_name": "Greedweavers",
+      "name": "Greedweaver"
+    },
+    {
       "endpoint": "greendjinn",
       "plural_name": "Green Djinns",
       "name": "Green Djinn"
@@ -7589,6 +7614,11 @@
       "endpoint": "highvoltageelemental",
       "plural_name": "High Voltage Elementals",
       "name": "High Voltage Elemental"
+    },
+    {
+      "endpoint": "hoarderrat",
+      "plural_name": "Hoarder Rats",
+      "name": "Hoarder Rat"
     },
     {
       "endpoint": "honeyelemental",
@@ -8369,6 +8399,36 @@
       "endpoint": "ogreshaman",
       "plural_name": "Ogre Shamans",
       "name": "Ogre Shaman"
+    },
+    {
+      "endpoint": "omegabastion",
+      "plural_name": "Omega Bastions",
+      "name": "Omega Bastion"
+    },
+    {
+      "endpoint": "omegabattler",
+      "plural_name": "Omega Battlers",
+      "name": "Omega Battler"
+    },
+    {
+      "endpoint": "omegabulwark",
+      "plural_name": "Omega Bulwarks",
+      "name": "Omega Bulwark"
+    },
+    {
+      "endpoint": "omegacinderflayer",
+      "plural_name": "Omega Cinderflayers",
+      "name": "Omega Cinderflayer"
+    },
+    {
+      "endpoint": "omegamoonbreaker",
+      "plural_name": "Omega Moonbreakers",
+      "name": "Omega Moonbreaker"
+    },
+    {
+      "endpoint": "omegarampart",
+      "plural_name": "Omega Ramparts",
+      "name": "Omega Rampart"
     },
     {
       "endpoint": "omnivora",
