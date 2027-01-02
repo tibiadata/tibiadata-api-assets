@@ -55,6 +55,53 @@ func TestCreaturesWorker(t *testing.T) {
 	}
 }
 
+func TestHousesWorkerUsesV5API(t *testing.T) {
+	withTibiaServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/community/":
+			if r.URL.Query().Get("subtopic") != "houses" {
+				t.Errorf("community subtopic = %q, want houses", r.URL.Query().Get("subtopic"))
+				http.NotFound(w, r)
+				return
+			}
+			_, _ = w.Write([]byte(`<div class="WorldSelectionDropDown"><select>
+				<option>Choose world</option><option>Antica</option>
+			</select></div>
+			<div class="TableContentContainer"><div class="TableContent"><table><tbody>
+				<tr><th>Town</th></tr>
+				<tr><td><input name="town" value="Thais"></td></tr>
+			</tbody></table></div></div>`))
+		case "/v5/houses/Antica/Thais":
+			if r.Method != http.MethodGet {
+				t.Errorf("houses request method = %q, want GET", r.Method)
+			}
+			_, _ = w.Write([]byte(`{"houses":{"world":"Antica","town":"Thais","house_list":[{"name":"Example House","house_id":123}],"guildhall_list":[{"name":"Example Guildhall","house_id":456}]}}`))
+		default:
+			t.Errorf("unexpected request path %q", r.URL.Path)
+			http.NotFound(w, r)
+		}
+	}))
+
+	var builder Builder
+	apiBaseURL := TibiaComProtocol + "://" + TibiaComHost
+	if err := builder.housesWorker(testClient(), apiBaseURL); err != nil {
+		t.Fatalf("housesWorker() error = %v", err)
+	}
+
+	want := []AssetsHouse{
+		{Name: "Example House", HouseID: 123, Town: "Thais", HouseType: "house"},
+		{Name: "Example Guildhall", HouseID: 456, Town: "Thais", HouseType: "guildhall"},
+	}
+	if len(builder.Houses) != len(want) {
+		t.Fatalf("got %d houses, want %d", len(builder.Houses), len(want))
+	}
+	for i := range want {
+		if builder.Houses[i] != want[i] {
+			t.Errorf("house %d = %#v, want %#v", i, builder.Houses[i], want[i])
+		}
+	}
+}
+
 func TestCreaturesWorkerRejectsUnexpectedURL(t *testing.T) {
 	withTibiaServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = w.Write([]byte(`<div class="BoxContent"><div class="Creatures">
