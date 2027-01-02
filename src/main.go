@@ -20,7 +20,7 @@ var (
 )
 
 const (
-	TibiaDataAPIhost = "api.tibiadata.com"
+	TibiaDataAPIBaseURL = "https://api.tibiadata.com"
 )
 
 func init() {
@@ -67,7 +67,7 @@ func main() {
 
 	var builder Builder
 
-	err := builder.housesWorker(client)
+	err := builder.housesWorker(client, TibiaDataAPIBaseURL)
 	if err != nil {
 		log.Fatalf("[error] Issue with housesWorker. Error: %s", err)
 	}

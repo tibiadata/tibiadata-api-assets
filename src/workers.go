@@ -51,7 +51,7 @@ func getDoc(client *resty.Client, endpoint string) (*goquery.Document, error) {
 	return doc, nil
 }
 
-func (b *Builder) housesWorker(client *resty.Client) error {
+func (b *Builder) housesWorker(client *resty.Client, apiBaseURL string) error {
 	doc, err := getDoc(client, TibiaComProtocol+"://"+TibiaComHost+"/community/?subtopic=houses")
 	if err != nil {
 		return fmt.Errorf("%s, func: housesWorker", err)
@@ -94,7 +94,7 @@ func (b *Builder) housesWorker(client *resty.Client) error {
 	for _, town := range b.Towns {
 		log.Printf("[info] Retrieving data about houses and guildhalls in %s.", town)
 
-		ApiUrl := "https://" + TibiaDataAPIhost + "/v4/houses/" + b.Worlds[worldsIndex] + "/" + url.QueryEscape(town)
+		ApiUrl := apiBaseURL + "/v5/houses/" + b.Worlds[worldsIndex] + "/" + url.QueryEscape(town)
 		res, err := client.R().Get(ApiUrl)
 		if err != nil {
 			return fmt.Errorf("issue getting %s endpoint. Error: %s", ApiUrl, err)
